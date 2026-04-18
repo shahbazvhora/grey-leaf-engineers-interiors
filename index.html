@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gray Leaf Engineers & Interiors</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;--teal:#1D7A6E;--teal-light:#E6F4F2;--dark:#1A1A1A;--gray:#555;--light-gray:#f5f5f3;--white:#fff;}
+body{font-family:'Segoe UI',sans-serif;color:var(--dark);background:var(--white);}
+a{text-decoration:none;color:inherit;}
+
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.97);border-bottom:1px solid #eee;z-index:999;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-brand{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--dark);}
+.nav-brand span{display:block;font-size:9px;font-weight:400;letter-spacing:3px;color:var(--gold);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:13px;letter-spacing:1px;color:var(--gray);transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:white;padding:8px 20px;border-radius:2px;font-size:12px;letter-spacing:1px;transition:background .2s;}
+.nav-cta:hover{background:var(--gold-dark);}
+
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,#fff 55%,#f0ede6 100%);padding:100px 40px 60px;position:relative;overflow:hidden;}
+.hero-city{position:absolute;bottom:0;right:0;width:55%;opacity:0.08;}
+.hero-content{max-width:560px;position:relative;z-index:2;}
+.hero-badge{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:11px;letter-spacing:2px;padding:5px 14px;border-radius:2px;margin-bottom:22px;}
+.hero h1{font-size:52px;font-weight:700;line-height:1.1;color:var(--dark);margin-bottom:10px;}
+.hero h1 span{color:var(--gold);}
+.hero-sub{font-size:15px;color:var(--gray);margin:18px 0 34px;line-height:1.7;}
+.hero-btns{display:flex;gap:14px;}
+.btn-primary{background:var(--gold);color:white;padding:13px 28px;font-size:13px;letter-spacing:1px;border-radius:2px;transition:background .2s;}
+.btn-primary:hover{background:var(--gold-dark);}
+.btn-outline{border:1px solid var(--dark);color:var(--dark);padding:13px 28px;font-size:13px;letter-spacing:1px;border-radius:2px;transition:all .2s;}
+.btn-outline:hover{background:var(--dark);color:white;}
+.hero-stats{display:flex;gap:40px;margin-top:50px;}
+.stat-num{font-size:30px;font-weight:700;color:var(--gold);}
+.stat-label{font-size:11px;color:var(--gray);letter-spacing:1px;margin-top:2px;}
+
+section{padding:90px 40px;}
+.section-label{font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:10px;}
+.section-title{font-size:36px;font-weight:700;color:var(--dark);margin-bottom:14px;}
+.section-desc{font-size:15px;color:var(--gray);line-height:1.8;max-width:560px;}
+.gold-line{width:48px;height:3px;background:var(--gold);margin:18px 0 30px;}
+
+/* ABOUT */
+.about{background:var(--light-gray);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:auto;}
+.about-logo-box{height:380px;background:#fff;border-radius:4px;border:1px solid #e5e5e5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;overflow:hidden;}
+.about-logo-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#f9f7f3 60%,#f0ede6 100%);}
+.about-logo-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.about-logo-tagline{font-size:11px;letter-spacing:3px;color:var(--gray);text-align:center;}
+.about-logo-divider{width:60px;height:1px;background:var(--gold);}
+.about-logo-sub{font-size:10px;letter-spacing:2px;color:#aaa;text-align:center;}
+.about-img-badge{position:absolute;bottom:20px;left:20px;background:var(--gold);color:white;padding:10px 18px;font-size:12px;letter-spacing:1px;border-radius:2px;z-index:2;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+.feat-box{background:white;padding:16px;border-left:3px solid var(--gold);border-radius:2px;}
+.feat-box h4{font-size:13px;font-weight:600;margin-bottom:4px;}
+.feat-box p{font-size:12px;color:var(--gray);line-height:1.5;}
+
+/* SERVICES */
+.services-wrap{max-width:1100px;margin:auto;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.service-card{border:1px solid #e5e5e5;border-radius:4px;padding:30px 24px;transition:all .25s;cursor:default;position:relative;overflow:hidden;}
+.service-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08);}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--gold);transition:width .3s;}
+.service-card:hover::before{width:100%;}
+.service-icon{width:48px;height:48px;background:var(--teal-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.service-icon svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.5;}
+.service-card h3{font-size:16px;font-weight:600;margin-bottom:10px;}
+.service-card p{font-size:13px;color:var(--gray);line-height:1.7;}
+
+/* PORTFOLIO */
+.portfolio{background:var(--light-gray);}
+.portfolio-inner{max-width:1100px;margin:auto;}
+.port-tabs{display:flex;gap:6px;margin:30px 0 36px;flex-wrap:wrap;}
+.port-tab{padding:9px 22px;font-size:13px;letter-spacing:1px;border:1px solid #ddd;background:white;cursor:pointer;border-radius:2px;transition:all .2s;}
+.port-tab.active,.port-tab:hover{background:var(--gold);color:white;border-color:var(--gold);}
+
+/* SECTION HEADERS INSIDE PORTFOLIO */
+.port-section-label{font-size:11px;letter-spacing:3px;color:var(--gold);margin:40px 0 8px;}
+.port-section-title{font-size:20px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.port-divider{width:36px;height:2px;background:var(--gold);margin-bottom:24px;}
+
+/* STANDALONE GRID */
+.standalone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.standalone-item{border-radius:4px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;position:relative;background:#e0dbd1;}
+.standalone-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
+.standalone-item:hover img{transform:scale(1.05);}
+.standalone-overlay{position:absolute;inset:0;background:rgba(201,168,76,0);display:flex;align-items:center;justify-content:center;transition:background .25s;}
+.standalone-item:hover .standalone-overlay{background:rgba(201,168,76,.25);}
+.zoom-icon{opacity:0;background:rgba(0,0,0,.55);color:white;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:opacity .25s;}
+.standalone-item:hover .zoom-icon{opacity:1;}
+
+/* CAROUSEL GRID */
+.carousel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.port-card{border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.port-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.13);}
+.port-carousel{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e0dbd1;}
+.c-track{display:flex;height:100%;transition:transform .35s ease;}
+.c-slide{min-width:100%;height:100%;}
+.c-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+.c-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(201,168,76,.85);border:none;color:white;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;transition:background .2s;}
+.c-btn:hover{background:var(--gold);}
+.c-prev{left:8px;}
+.c-next{right:8px;}
+.c-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;}
+.cdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:background .2s;}
+.cdot.active{background:white;}
+.zoom-hint{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.45);color:white;font-size:10px;letter-spacing:1px;padding:4px 8px;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none;}
+.port-card:hover .zoom-hint{opacity:1;}
+.port-card-info{padding:12px 14px;}
+.port-card-info h4{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:2px;}
+.port-card-info p{font-size:12px;color:var(--gray);}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;}
+.lightbox.open{display:flex;}
+.lb-inner{background:white;border-radius:6px;overflow:hidden;max-width:960px;width:100%;display:grid;grid-template-columns:1.4fr 1fr;max-height:92vh;}
+.lb-img-side{position:relative;background:#111;display:flex;align-items:center;justify-content:center;min-height:340px;}
+.lb-img-side img{width:100%;height:100%;object-fit:cover;display:block;}
+.lb-nav-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(201,168,76,.9);border:none;color:white;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:2;}
+.lb-prev{left:12px;}
+.lb-next{right:12px;}
+.lb-img-count{position:absolute;bottom:14px;right:14px;background:rgba(0,0,0,.5);color:white;font-size:11px;padding:4px 10px;border-radius:2px;}
+.lb-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;}
+.lb-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .2s;}
+.lb-dot.active{background:white;}
+.lb-info{padding:28px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.lb-cat-badge{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:10px;letter-spacing:2px;padding:4px 12px;border-radius:2px;width:fit-content;}
+.lb-title{font-size:20px;font-weight:700;color:var(--dark);line-height:1.2;}
+.lb-gold{width:36px;height:3px;background:var(--gold);}
+.lb-desc{font-size:13px;color:var(--gray);line-height:1.8;}
+.lb-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+.lb-meta-item{background:var(--light-gray);padding:10px 12px;border-radius:2px;}
+.lb-meta-item span{display:block;font-size:10px;letter-spacing:1px;color:var(--gold);margin-bottom:3px;}
+.lb-meta-item p{font-size:13px;font-weight:600;color:var(--dark);}
+.lb-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.9);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:10;color:var(--dark);}
+
+/* WHY */
+.why-wrap{max-width:1100px;margin:auto;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;}
+.why-card{text-align:center;padding:30px 20px;}
+.why-num{font-size:42px;font-weight:700;color:var(--gold);line-height:1;}
+.why-card h4{font-size:14px;font-weight:600;margin:10px 0 8px;}
+.why-card p{font-size:12px;color:var(--gray);line-height:1.6;}
+
+/* CONTACT */
+.contact{background:var(--dark);color:white;}
+.contact-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.contact .section-label{color:var(--gold-light);}
+.contact .section-title{color:white;}
+.contact .section-desc{color:#aaa;}
+.contact-details{margin-top:32px;display:flex;flex-direction:column;gap:20px;}
+.contact-item{display:flex;align-items:flex-start;gap:14px;}
+.contact-icon{width:40px;height:40px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+.contact-item h4{font-size:11px;letter-spacing:1px;color:var(--gold);margin-bottom:3px;}
+.contact-item p{font-size:14px;color:#ccc;line-height:1.5;}
+.contact-form{display:flex;flex-direction:column;gap:14px;}
+.contact-form input,.contact-form textarea,.contact-form select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:white;padding:12px 16px;border-radius:2px;font-size:13px;font-family:inherit;outline:none;transition:border-color .2s;}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#666;}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold);}
+.contact-form textarea{height:110px;resize:vertical;}
+.contact-form button{background:var(--gold);color:white;border:none;padding:13px;font-size:13px;letter-spacing:1px;border-radius:2px;cursor:pointer;transition:background .2s;}
+.contact-form button:hover{background:var(--gold-dark);}
+footer{background:#111;color:#555;text-align:center;padding:22px 40px;font-size:12px;letter-spacing:1px;}
+footer span{color:var(--gold);}
+
+@media(max-width:768px){
+  nav{padding:12px 20px;}.nav-links{display:none;}
+  .hero{padding:90px 20px 50px;}.hero h1{font-size:34px;}
+  section{padding:60px 20px;}
+  .about-inner,.contact-inner,.lb-inner{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .standalone-grid,.carousel-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .lb-img-side{min-height:220px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <!-- Gray Leaf Logo SVG — faithful to brand identity -->
+    <svg width="38" height="46" viewBox="0 0 38 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Leaf shape split: teal left, gold right -->
+      <path d="M19 2C19 2 3 10 3 25C3 34.9 10.2 43 19 43C27.8 43 35 34.9 35 25C35 10 19 2 19 2Z" fill="#1D7A6E"/>
+      <path d="M19 2C27.8 14 27.8 36 19 43C27.8 43 35 34.9 35 25C35 10 19 2 19 2Z" fill="#C9A84C" opacity="0.85"/>
+      <!-- Circuit / leaf vein lines -->
+      <line x1="19" y1="12" x2="19" y2="34" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="12" y1="20" x2="26" y2="20" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/>
+      <line x1="10" y1="26" x2="28" y2="26" stroke="rgba(255,255,255,0.3)" stroke-width="0.7"/>
+      <circle cx="19" cy="25" r="3.5" fill="none" stroke="white" stroke-width="1.2"/>
+      <!-- Tripod / stand -->
+      <line x1="19" y1="43" x2="19" y2="45" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="13" y1="45" x2="25" y2="45" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="15" y1="43" x2="13" y2="45" stroke="#C9A84C" stroke-width="1.2"/>
+      <line x1="23" y1="43" x2="25" y2="45" stroke="#C9A84C" stroke-width="1.2"/>
+    </svg>
+    <div class="nav-brand">GRAY LEAF <span>ENGINEERS &amp; INTERIORS</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">GET IN TOUCH</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <svg class="hero-city" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="180" width="40" height="120" fill="#888"/><rect x="30" y="150" width="20" height="30" fill="#999"/>
+    <rect x="70" y="130" width="60" height="170" fill="#777"/><rect x="80" y="100" width="40" height="30" fill="#888"/>
+    <rect x="140" y="160" width="50" height="140" fill="#999"/><rect x="150" y="120" width="30" height="40" fill="#aaa"/>
+    <rect x="200" y="100" width="70" height="200" fill="#777"/><rect x="215" y="60" width="40" height="40" fill="#888"/>
+    <rect x="280" y="140" width="55" height="160" fill="#999"/><rect x="290" y="110" width="35" height="30" fill="#aaa"/>
+    <rect x="345" y="170" width="45" height="130" fill="#888"/>
+    <rect x="400" y="120" width="65" height="180" fill="#777"/><rect x="415" y="80" width="35" height="40" fill="#888"/>
+    <rect x="475" y="150" width="50" height="150" fill="#999"/>
+    <rect x="535" y="110" width="70" height="190" fill="#888"/><rect x="550" y="70" width="40" height="40" fill="#777"/>
+    <rect x="615" y="160" width="45" height="140" fill="#aaa"/>
+    <rect x="670" y="130" width="60" height="170" fill="#999"/>
+    <rect x="740" y="150" width="50" height="150" fill="#888"/>
+    <rect x="0" y="295" width="800" height="5" fill="#C9A84C"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-badge">AHMEDABAD — SINCE 2020</div>
+    <h1>Building <span>Dreams,</span><br>Designing <span>Spaces</span></h1>
+    <p class="hero-sub">Expert civil engineering solutions and premium interior design services tailored to bring your vision to life — from structural foundations to exquisite finishes.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">VIEW PORTFOLIO</a>
+      <a href="#contact" class="btn-outline">CONTACT US</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">50+</div><div class="stat-label">PROJECTS DONE</div></div>
+      <div><div class="stat-num">5+</div><div class="stat-label">YEARS EXPERIENCE</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">CLIENT SATISFACTION</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-logo-box">
+      <div class="about-logo-inner">
+        <!-- Full brand logo — larger, centered -->
+        <svg width="110" height="130" viewBox="0 0 38 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 2C19 2 3 10 3 25C3 34.9 10.2 43 19 43C27.8 43 35 34.9 35 25C35 10 19 2 19 2Z" fill="#1D7A6E"/>
+          <path d="M19 2C27.8 14 27.8 36 19 43C27.8 43 35 34.9 35 25C35 10 19 2 19 2Z" fill="#C9A84C" opacity="0.85"/>
+          <line x1="19" y1="12" x2="19" y2="34" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+          <line x1="12" y1="20" x2="26" y2="20" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/>
+          <line x1="10" y1="26" x2="28" y2="26" stroke="rgba(255,255,255,0.3)" stroke-width="0.7"/>
+          <circle cx="19" cy="25" r="3.5" fill="none" stroke="white" stroke-width="1.2"/>
+          <line x1="19" y1="43" x2="19" y2="45" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="13" y1="45" x2="25" y2="45" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="15" y1="43" x2="13" y2="45" stroke="#C9A84C" stroke-width="1.2"/>
+          <line x1="23" y1="43" x2="25" y2="45" stroke="#C9A84C" stroke-width="1.2"/>
+        </svg>
+        <div style="font-size:22px;font-weight:700;letter-spacing:4px;color:var(--dark);">GRAY LEAF</div>
+        <div class="about-logo-divider"></div>
+        <div class="about-logo-tagline">ENGINEERS &amp; INTERIORS</div>
+        <div class="about-logo-sub">AHMEDABAD · GUJARAT</div>
+      </div>
+      <div class="about-img-badge">EST. 2020</div>
+    </div>
+    <div>
+      <div class="section-label">ABOUT US</div>
+      <h2 class="section-title">Gray Leaf Engineers & Interiors</h2>
+      <div class="gold-line"></div>
+      <p class="section-desc">We are a passionate team of civil engineers and interior designers based in Ahmedabad, dedicated to creating structures that are both functionally sound and aesthetically inspiring. From blueprints to beautiful interiors, we handle it all.</p>
+      <div class="about-features">
+        <div class="feat-box"><h4>Civil Engineering</h4><p>Structural design, site supervision, and project management</p></div>
+        <div class="feat-box"><h4>Interior Design</h4><p>Modern, contemporary, and traditional interior solutions</p></div>
+        <div class="feat-box"><h4>Renovation</h4><p>Complete home and office renovation with quality finish</p></div>
+        <div class="feat-box"><h4>Consultation</h4><p>Expert advice on materials, layouts, and cost optimization</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-wrap">
+    <div class="section-label">WHAT WE DO</div>
+    <h2 class="section-title">Our Services</h2>
+    <div class="gold-line"></div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg></div><h3>Structural Engineering</h3><p>Expert structural design and analysis for residential and commercial buildings ensuring safety, durability, and compliance.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V8l8-6 8 6v12M9 20v-6h6v6"/></svg></div><h3>Residential Construction</h3><p>Complete construction solutions for homes and villas — from foundation to finishing, managed with precision.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Interior Design</h3><p>Transforming spaces with thoughtful layouts, custom furniture, lighting, and décor that reflect your lifestyle.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div><h3>Planning & Estimation</h3><p>Detailed architectural drawings, BOQ preparation, and cost estimation for confident project planning.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Commercial Projects</h3><p>Office spaces, showrooms, and retail complexes designed for efficiency, aesthetics, and brand identity.</p></div>
+      <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><h3>Renovation & Remodeling</h3><p>Smart renovation solutions that modernize and maximize your home or office space.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="section-label">OUR WORK</div>
+    <h2 class="section-title">Portfolio</h2>
+    <div class="gold-line"></div>
+    <p class="section-desc">A curated showcase of our civil engineering and interior design work. Click any image to explore in detail.</p>
+    <div class="port-tabs">
+      <button class="port-tab active" onclick="showTab('all',this)">ALL</button>
+      <button class="port-tab" onclick="showTab('civil',this)">CIVIL</button>
+      <button class="port-tab" onclick="showTab('interior',this)">INTERIOR</button>
+    </div>
+
+    <!-- CIVIL SECTION -->
+    <div id="sec-civil">
+      <div class="port-section-label">CIVIL ENGINEERING</div>
+      <div class="port-section-title">Standalone Projects</div>
+      <div class="port-divider"></div>
+      <div class="standalone-grid" id="standaloneGrid"></div>
+
+      <div class="port-section-title" style="margin-top:36px;">Project Series</div>
+      <div class="port-divider"></div>
+      <div class="carousel-grid" id="civilCarouselGrid"></div>
+    </div>
+
+    <!-- INTERIOR SECTION -->
+    <div id="sec-interior" style="margin-top:56px;">
+      <div class="port-section-label">INTERIOR DESIGN</div>
+      <div class="port-section-title">Project Series</div>
+      <div class="port-divider"></div>
+      <div class="carousel-grid" id="interiorCarouselGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-wrap">
+    <div style="text-align:center;max-width:600px;margin:auto;">
+      <div class="section-label">WHY GRAY LEAF</div>
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="gold-line" style="margin:18px auto 0;"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">50+</div><h4>Projects Delivered</h4><p>Successfully completed civil and interior projects across Ahmedabad and Gujarat.</p></div>
+      <div class="why-card"><div class="why-num">5+</div><h4>Years of Expertise</h4><p>Experienced team with deep knowledge in both engineering and design domains.</p></div>
+      <div class="why-card"><div class="why-num">100%</div><h4>Client Satisfaction</h4><p>We prioritize your vision and ensure every project meets the highest standards.</p></div>
+      <div class="why-card"><div class="why-num">1:1</div><h4>Dedicated Support</h4><p>Personal attention from planning to handover — always available for your queries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">GET IN TOUCH</div>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="gold-line"></div>
+      <p class="section-desc">Ready to start your project? Reach out for a free consultation.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 10.93 19.79 19.79 0 01-.07 2.26 2 2 0 011.92 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+          <div><h4>PHONE</h4><p>+91 84016-62997<br><span style="font-size:12px;color:#888">Ayman Memon</span></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>ADDRESS</h4><p>8, 3rd Floor, Al Mugam Commercial Complex<br>Vishala Circle, Juhapura, Ahmedabad – 350555</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><h4>EMAIL</h4><p>grayleafengineers@gmail.com<br><span style="font-size:12px;color:#888">Update with actual email</span></p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="email" placeholder="Email Address">
+        <select style="color:#aaa;"><option value="" disabled selected>Select Service</option><option style="color:#111">Civil Engineering</option><option style="color:#111">Interior Design</option><option style="color:#111">Renovation</option><option style="color:#111">Consultation</option></select>
+        <textarea placeholder="Tell us about your project..."></textarea>
+        <button type="submit">SEND MESSAGE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 <span>Gray Leaf Engineers &amp; Interiors</span> · All rights reserved · Ahmedabad, Gujarat</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLB()">
+  <button class="lb-close" onclick="closeLB()">&#x2715;</button>
+  <div class="lb-inner">
+    <div class="lb-img-side" id="lbImgSide"></div>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ────────────────────────────────────────────────
+const ASSET = './assests';
+
+const standalone = [
+  {file:'aman.jpeg',       title:'Aman Residence',      location:'Ahmedabad',  area:'1,600 sq.ft', year:'2023', desc:'A well-planned residential structure featuring clean elevations, RCC framework, and quality brick masonry. Delivered with full structural supervision.'},
+  {file:'bunglow 3.jpeg',  title:'Bungalow Project III', location:'Ahmedabad',  area:'2,100 sq.ft', year:'2023', desc:'Third in a series of premium bungalows, this unit features a double-height entrance lobby and contemporary facade treatment with textured plaster finish.'},
+  {file:'bunglow 4.jpeg',  title:'Bungalow Project IV',  location:'Ahmedabad',  area:'2,200 sq.ft', year:'2023', desc:'A spacious family bungalow with optimised floor plan, ample natural light, and a landscaped front yard. Structural work supervised end-to-end.'},
+  {file:'bunglow 5.jpeg',  title:'Bungalow Project V',   location:'Ahmedabad',  area:'2,400 sq.ft', year:'2024', desc:'Latest in the bungalow series — features an extended rear garden, modular kitchen layout, and energy-efficient window placements for cross ventilation.'},
+  {file:'bunglow.jpeg',    title:'Classic Bungalow',     location:'Ahmedabad',  area:'1,950 sq.ft', year:'2022', desc:'A classic-style bungalow combining traditional Gujarati architectural elements with modern structural techniques. Ground+1 construction with pitched roof.'},
+  {file:'dar-e-arqam.jpeg',title:'Dar-e-Arqam',          location:'Juhapura, Ahmedabad', area:'3,500 sq.ft', year:'2023', desc:'A community building project requiring meticulous structural planning, large-span RCC beams, and fire-compliant construction with durable external finish.'},
+  {file:'house.jpeg',      title:'House Project',        location:'Ahmedabad',  area:'1,400 sq.ft', year:'2022', desc:'A compact and efficient residential home designed for a mid-size family. Focuses on maximum space utilisation, natural ventilation, and low-maintenance finishes.'},
+  {file:'masjid.jpeg',     title:'Masjid Construction',  location:'Ahmedabad',  area:'4,200 sq.ft', year:'2023', desc:'A sacred community project involving complex dome and arch structural systems, acoustic considerations, and premium stone cladding on the facade.'},
+  {file:'sheetal.jpeg',    title:'Sheetal Residence',    location:'Ahmedabad',  area:'1,750 sq.ft', year:'2024', desc:'A modern residence for the Sheetal family, featuring an open-plan ground floor, three upper-level bedrooms, and a rooftop utility area with parapet detailing.'},
+];
+
+const civilCarousels = [
+  {folder:'bunglow', count:2, ext:'jpeg', title:'Bungalow Series', sub:'Residential Development', location:'Ahmedabad', area:'2,000 sq.ft avg', year:'2022–24', desc:'A series of bungalow projects showcasing Gray Leaf\'s expertise in residential construction — from foundation design to external finishing. Each unit is uniquely tailored to the client\'s brief while maintaining structural excellence.'},
+  {folder:'farm',    count:3, ext:'jpeg', title:'Farm House Project', sub:'Weekend Retreat', location:'Outskirts, Ahmedabad', area:'3,800 sq.ft', year:'2023', desc:'A sprawling farmhouse retreat combining open courtyards, large verandahs, and robust RCC construction. The design prioritises natural ventilation and landscape integration.'},
+  {folder:'zk',      count:5, ext:'jpeg', title:'ZK Project', sub:'Mixed-Use Structure', location:'Ahmedabad', area:'5,500 sq.ft', year:'2024', desc:'A landmark mixed-use project with G+2 structure featuring retail on ground level and residential units above. Advanced seismic-resistant framing and modern facade detailing were key highlights.'},
+];
+
+const interiorCarousels = [
+  {folder:'home 1',      count:3, ext:'jpeg', title:'Home Interior — I',    sub:'Contemporary Residential', location:'Ahmedabad', area:'1,800 sq.ft', year:'2023', desc:'A full-home interior transformation featuring a warm contemporary palette, custom woodwork joinery, ambient lighting layers, and Italian marble flooring in the living and dining areas.'},
+  {folder:'home 2',      count:6, ext:'jpeg', title:'Home Interior — II',   sub:'Modern Luxury Home',       location:'Ahmedabad', area:'2,600 sq.ft', year:'2024', desc:'An expansive luxury home interior covering all rooms — from a statement living room with backlit panelling to a serene master bedroom with walk-in wardrobe and spa-style ensuite.'},
+  {folder:'hotel seren', count:3, ext:'jpeg', title:'Hotel Seren',          sub:'Boutique Hospitality',     location:'Ahmedabad', area:'6,000 sq.ft', year:'2023', desc:'Interior design for a boutique hotel — curated room layouts, custom headboards, mood lighting, and a serene lobby area that communicates calm luxury to every arriving guest.'},
+  {folder:'masjid',      count:3, ext:'jpeg', title:'Masjid Interior',      sub:'Sacred Space Design',      location:'Ahmedabad', area:'4,200 sq.ft', year:'2023', desc:'A sacred interior design project focusing on acoustic wall treatments, ornamental arch detailing, custom calligraphy panels, and soft diffused lighting to create a peaceful, reverential atmosphere.'},
+];
+
+// ── LIGHTBOX STATE ───────────────────────────────────────
+let lbImages = [], lbIdx = 0, lbMeta = {};
+
+function openLBStandalone(i) {
+  const s = standalone[i];
+  lbImages = [`${ASSET}/civil/${s.file}`];
+  lbIdx = 0;
+  lbMeta = {cat:'CIVIL ENGINEERING', title:s.title, desc:s.desc, location:s.location, area:s.area, year:s.year, duration:'—'};
+  renderLB(); document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openLBCarousel(type, ci, startSlide) {
+  const arr = type === 'civil' ? civilCarousels : interiorCarousels;
+  const c = arr[ci];
+  lbImages = Array.from({length:c.count}, (_,k) => `${ASSET}/${type === 'civil' ? 'civil' : 'interior'}/${c.folder}/${k+1}.${c.ext}`);
+  lbIdx = startSlide || 0;
+  lbMeta = {cat: type === 'civil' ? 'CIVIL ENGINEERING' : 'INTERIOR DESIGN', title:c.title, desc:c.desc, location:c.location, area:c.area, year:c.year, duration:c.sub};
+  renderLB(); document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderLB() {
+  const imgSide = document.getElementById('lbImgSide');
+  const infoSide = document.getElementById('lbInfo');
+  const showNav = lbImages.length > 1;
+  imgSide.innerHTML = `
+    <img src="${lbImages[lbIdx]}" alt="${lbMeta.title}" style="width:100%;height:100%;object-fit:cover;display:block;">
+    ${showNav ? `<button class="lb-nav-btn lb-prev" onclick="lbNav(-1)">&#8249;</button><button class="lb-nav-btn lb-next" onclick="lbNav(1)">&#8250;</button>` : ''}
+    ${showNav ? `<div class="lb-img-count">${lbIdx+1} / ${lbImages.length}</div>` : ''}
+    ${showNav ? `<div class="lb-dots">${lbImages.map((_,i)=>`<div class="lb-dot${i===lbIdx?' active':''}" onclick="lbGoTo(${i})"></div>`).join('')}</div>` : ''}`;
+  infoSide.innerHTML = `
+    <div class="lb-cat-badge">${lbMeta.cat}</div>
+    <div class="lb-title">${lbMeta.title}</div>
+    <div class="lb-gold"></div>
+    <div class="lb-desc">${lbMeta.desc}</div>
+    <div class="lb-meta">
+      <div class="lb-meta-item"><span>LOCATION</span><p>${lbMeta.location}</p></div>
+      <div class="lb-meta-item"><span>AREA</span><p>${lbMeta.area}</p></div>
+      <div class="lb-meta-item"><span>YEAR</span><p>${lbMeta.year}</p></div>
+      <div class="lb-meta-item"><span>TYPE</span><p>${lbMeta.duration}</p></div>
+    </div>
+    <div style="margin-top:8px;"><span style="display:inline-block;background:#e6f4f2;color:#1D7A6E;font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:2px;">&#10003; Completed</span></div>`;
+}
+
+function lbNav(dir) { lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length; renderLB(); }
+function lbGoTo(i) { lbIdx = i; renderLB(); }
+function closeLB() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+
+// ── BUILD STANDALONE GRID ────────────────────────────────
+function buildStandalone() {
+  const g = document.getElementById('standaloneGrid');
+  g.innerHTML = standalone.map((s,i) => `
+    <div class="standalone-item" onclick="openLBStandalone(${i})">
+      <img src="${ASSET}/civil/${s.file}" alt="${s.title}" loading="lazy">
+      <div class="standalone-overlay"><div class="zoom-icon">&#x2922;</div></div>
+    </div>`).join('');
+}
+
+// ── BUILD CAROUSEL CARD ──────────────────────────────────
+const cardState = {};
+function buildCarouselCard(type, ci, container) {
+  const arr = type === 'civil' ? civilCarousels : interiorCarousels;
+  const c = arr[ci];
+  const key = `${type}-${ci}`;
+  cardState[key] = 0;
+  const slides = Array.from({length:c.count}, (_,k) =>
+    `<div class="c-slide"><img src="${ASSET}/${type==='civil'?'civil':'interior'}/${c.folder}/${k+1}.${c.ext}" alt="${c.title} ${k+1}" loading="lazy"></div>`).join('');
+  const dots = Array.from({length:c.count}, (_,i) =>
+    `<div class="cdot${i===0?' active':''}" onclick="event.stopPropagation();cardGoTo('${key}',${i})"></div>`).join('');
+  const card = document.createElement('div');
+  card.className = 'port-card';
+  card.innerHTML = `
+    <div class="port-carousel">
+      <div class="c-track" id="track-${key}">${slides}</div>
+      <button class="c-btn c-prev" onclick="event.stopPropagation();cardNav('${key}',-1)">&#8249;</button>
+      <button class="c-btn c-next" onclick="event.stopPropagation();cardNav('${key}',1)">&#8250;</button>
+      <div class="c-dots" id="dots-${key}">${dots}</div>
+      <div class="zoom-hint">CLICK TO EXPAND</div>
+    </div>
+    <div class="port-card-info"><h4>${c.title}</h4><p>${c.sub}</p></div>`;
+  card.addEventListener('click', () => openLBCarousel(type, ci, cardState[key]));
+  container.appendChild(card);
+}
+
+function cardNav(key, dir) {
+  const [type, ci] = key.split('-');
+  const arr = type === 'civil' ? civilCarousels : interiorCarousels;
+  const max = arr[+ci].count;
+  cardState[key] = (cardState[key] + dir + max) % max;
+  updateCard(key);
+}
+function cardGoTo(key, i) { cardState[key] = i; updateCard(key); }
+function updateCard(key) {
+  const t = document.getElementById('track-'+key);
+  if (t) t.style.transform = `translateX(-${cardState[key]*100}%)`;
+  document.querySelectorAll(`#dots-${key} .cdot`).forEach((d,i) => d.classList.toggle('active', i===cardState[key]));
+}
+
+// ── TABS ─────────────────────────────────────────────────
+function showTab(cat, btn) {
+  document.querySelectorAll('.port-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const sc = document.getElementById('sec-civil');
+  const si = document.getElementById('sec-interior');
+  if (cat === 'all')      { sc.style.display=''; si.style.display=''; }
+  else if (cat === 'civil')    { sc.style.display=''; si.style.display='none'; }
+  else                         { sc.style.display='none'; si.style.display=''; }
+}
+
+// ── KEYBOARD ─────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'MESSAGE SENT ✓'; btn.style.background = '#1D7A6E';
+  setTimeout(() => { btn.textContent = 'SEND MESSAGE'; btn.style.background = ''; e.target.reset(); }, 3000);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); });
+});
+
+// ── INIT ─────────────────────────────────────────────────
+buildStandalone();
+const civilCont = document.getElementById('civilCarouselGrid');
+civilCarousels.forEach((_,i) => buildCarouselCard('civil', i, civilCont));
+const intCont = document.getElementById('interiorCarouselGrid');
+interiorCarousels.forEach((_,i) => buildCarouselCard('interior', i, intCont));
+</script>
+</body>
+</html>
